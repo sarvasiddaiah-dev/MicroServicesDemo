@@ -1,0 +1,37 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 18
+VisualStudioVersion = 18.5.11723.231 stable
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AuthService", "AuthService\AuthService.csproj", "{5D2A554A-89DB-4E49-B101-1309042E903C}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ApiGateway", "ApiGateway\ApiGateway.csproj", "{64A5DACB-A8C5-4D95-96A4-0CE487688D65}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Tms", "Tms\Tms.csproj", "{890FE940-D313-4252-B700-47309C2DE404}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{5D2A554A-89DB-4E49-B101-1309042E903C}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{5D2A554A-89DB-4E49-B101-1309042E903C}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{5D2A554A-89DB-4E49-B101-1309042E903C}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{5D2A554A-89DB-4E49-B101-1309042E903C}.Release|Any CPU.Build.0 = Release|Any CPU
+		{64A5DACB-A8C5-4D95-96A4-0CE487688D65}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{64A5DACB-A8C5-4D95-96A4-0CE487688D65}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{64A5DACB-A8C5-4D95-96A4-0CE487688D65}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{64A5DACB-A8C5-4D95-96A4-0CE487688D65}.Release|Any CPU.Build.0 = Release|Any CPU
+		{890FE940-D313-4252-B700-47309C2DE404}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{890FE940-D313-4252-B700-47309C2DE404}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{890FE940-D313-4252-B700-47309C2DE404}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{890FE940-D313-4252-B700-47309C2DE404}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {A5C37B1B-BBF2-45C5-BB34-B24E6B464BE9}
+	EndGlobalSection
+EndGlobal
