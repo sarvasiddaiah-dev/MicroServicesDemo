@@ -19,19 +19,7 @@ builder.Services.AddCors(options =>
     });
 });
 
-//Rate Limiting
-//builder.Services.AddRateLimiter(options =>
-//{
-//    options.RejectionStatusCode = StatusCodes.Status429TooManyRequests;
-//    options.AddFixedWindowLimiter("GateLimit", opt =>
-//    {
-//        opt.Window = TimeSpan.FromMinutes(1);
-//        opt.PermitLimit = 30;// నిమిషానికి 20 కాల్స్ మాత్రమే
-//        opt.QueueLimit = 0;
-//    });
-//});
 
-// YARP API Gateway
 
 
 builder.Services
