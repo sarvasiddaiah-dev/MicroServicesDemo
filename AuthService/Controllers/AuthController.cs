@@ -589,6 +589,13 @@ namespace AuthService.Controllers
             });
         }
 
+        [Authorize]
+        [HttpGet("me")]
+        public IActionResult GetCurrentUser()
+        {
+            return Ok(new { authenticated = true });
+        }
+
 
     }
 }
