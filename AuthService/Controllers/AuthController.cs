@@ -539,45 +539,32 @@ namespace AuthService.Controllers
 
         [AllowAnonymous]
         [HttpPost("logout")]
-        public async Task<IActionResult> Logout([FromBody] LogoutRequest request)
+        public async Task<IActionResult> Logout()
         {
-            string? refreshToken = Request.Cookies["refresh_token"] ?? request?.RefreshToken;
+            // Direct ga HttpOnly cookie nundi refresh_token teesukondi
+            string? refreshToken = Request.Cookies["refresh_token"];
 
             if (!string.IsNullOrWhiteSpace(refreshToken))
             {
-                // delete cheyadam (mee existing service method)
                 await _authService.Logout(refreshToken);
             }
 
-            // 3. Browser  cookies clear cheyadam 
             var cookieOptions = new CookieOptions
             {
                 HttpOnly = true,
                 Secure = true,
-                SameSite = SameSiteMode.None
+                SameSite = SameSiteMode.None,
+                Path = "/"
             };
 
             Response.Cookies.Delete("auth_token", cookieOptions);
             Response.Cookies.Delete("refresh_token", cookieOptions);
 
-            if (request == null ||
-                string.IsNullOrWhiteSpace(request.RefreshToken))
+            return Ok(new
             {
-                return BadRequest(new
-                {
-                    message = "Refresh token is required"
-                });
-            }
-
-            var result = await _authService.Logout(
-                request.RefreshToken);
-
-            if (!result.Success)
-            {
-                return BadRequest(result);
-            }
-
-            return Ok(result);
+                Success = true,
+                Message = "Logged out successfully"
+            });
         }
 
         [Authorize(Roles = "Admin")]
