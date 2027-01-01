@@ -49,7 +49,7 @@ builder.Services.AddSwaggerGen(options =>
 builder.Services.AddScoped<IAuthRepository, AuthRepository>();
 builder.Services.AddScoped<IAuthService,AuthServices>();
 builder.Services.Configure<OtpSettings>(
-    builder.Configuration.GetSection("OtpSettings"));
+builder.Configuration.GetSection("OtpSettings"));
 
 
 builder.Services.AddScoped<JwtHelper>();
@@ -80,8 +80,6 @@ builder.Services
 
         options.TokenValidationParameters = new TokenValidationParameters
         {
-
-
             ValidateIssuer = true,
             ValidateAudience = true,
             ValidateLifetime = true,
@@ -103,15 +101,31 @@ builder.Services
                     Encoding.UTF8.GetBytes(jwtKey)
                 )
         };
+
+        // Cookie JWT token read 
+        options.Events = new JwtBearerEvents
+        {
+            OnMessageReceived = context =>
+            {
+                if (context.Request.Cookies.TryGetValue("auth_token", out var token))
+                {
+                    context.Token = token;
+                }
+                return Task.CompletedTask;
+            }
+        };
     });
+
 builder.Services.AddAuthorization();
+
 builder.Services.AddCors(options =>
 {
     options.AddPolicy("AllowReactApp", policy =>
     {
         policy.WithOrigins("http://localhost:5173") // ?? React URL
               .AllowAnyHeader()
-              .AllowAnyMethod();
+              .AllowAnyMethod()
+              .AllowCredentials(); // Cookies 
     });
 });
 var app = builder.Build();

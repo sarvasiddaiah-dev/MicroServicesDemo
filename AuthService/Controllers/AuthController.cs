@@ -178,7 +178,40 @@ namespace AuthService.Controllers
                 return Unauthorized(new { Message = "Invalid username or password" });
             }
 
-            return Ok(result);
+            // 1. Access Token Cookie (e.g., 1 hour)
+            var accessTokenCookieOptions = new CookieOptions
+            {
+                HttpOnly = true,
+                Secure = true,                  // HTTPS kosam
+                SameSite = SameSiteMode.None,   // Cross-origin (React port to API port)
+                Expires = DateTime.UtcNow.AddHours(1)
+            };
+
+            // 2. Refresh Token Cookie (7 days - mee service lo ichina time)
+            var refreshTokenCookieOptions = new CookieOptions
+            {
+                HttpOnly = true,
+                Secure = true,
+                SameSite = SameSiteMode.None,
+                Expires = DateTime.UtcNow.AddDays(7)
+            };
+            // 3. Response lo cookies set cheyadam
+            Response.Cookies.Append("auth_token", result.Token, accessTokenCookieOptions);
+            Response.Cookies.Append("refresh_token", result.RefreshToken, refreshTokenCookieOptions);
+
+            // 4. Security kosam JSON response lo tokens pampakunda user details matrame pampadam
+            return Ok(new
+            {
+                result.Id,
+                result.UserId,
+                result.FullName,
+                result.RoleId,
+                result.Email,
+                result.MobileNumber,
+                result.DepartmentId,
+                result.IsRegister,
+                Message = "Login successful"
+            }); ;
         }
 
 
@@ -506,9 +539,27 @@ namespace AuthService.Controllers
 
         [AllowAnonymous]
         [HttpPost("logout")]
-        public async Task<IActionResult> Logout(
-    [FromBody] LogoutRequest request)
+        public async Task<IActionResult> Logout([FromBody] LogoutRequest request)
         {
+            string? refreshToken = Request.Cookies["refresh_token"] ?? request?.RefreshToken;
+
+            if (!string.IsNullOrWhiteSpace(refreshToken))
+            {
+                // delete cheyadam (mee existing service method)
+                await _authService.Logout(refreshToken);
+            }
+
+            // 3. Browser  cookies clear cheyadam 
+            var cookieOptions = new CookieOptions
+            {
+                HttpOnly = true,
+                Secure = true,
+                SameSite = SameSiteMode.None
+            };
+
+            Response.Cookies.Delete("auth_token", cookieOptions);
+            Response.Cookies.Delete("refresh_token", cookieOptions);
+
             if (request == null ||
                 string.IsNullOrWhiteSpace(request.RefreshToken))
             {
